@@ -2,6 +2,17 @@
 
 A minimal FastAPI service for recording credits/debits and querying balance.
 
+## Branches (assessment exercises)
+
+| Branch | Purpose |
+|--------|---------|
+| `main` | **B4 baseline** — original balance API (frozen; do not merge A2 here) |
+| `feature/get-transaction-by-id` | A2 Lane A — parallel worktree |
+| `feature/account-stats` | A2 Lane B — parallel worktree |
+| `exercise/a2-worktrees` | A2 integration — merged parallel features (final A2 output) |
+
+See [docs/a1-parallel-plan.md](./docs/a1-parallel-plan.md) for the parallel work plan.
+
 ## Install dependencies
 
 ```bash
