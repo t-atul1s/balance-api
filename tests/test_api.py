@@ -59,3 +59,24 @@ def test_transactions_newest_first():
     assert len(txs) == 2
     assert txs[0]["amount"] == 20
     assert txs[1]["amount"] == 10
+
+
+def test_get_transaction_by_id():
+    create = client.post(
+        "/transactions",
+        json={"type": "credit", "amount": 75, "description": "deposit"},
+    )
+    tx_id = create.json()["id"]
+
+    response = client.get(f"/transactions/{tx_id}")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["id"] == tx_id
+    assert data["amount"] == 75
+    assert data["type"] == "credit"
+
+
+def test_get_transaction_not_found():
+    response = client.get("/transactions/999")
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Transaction 999 not found"
