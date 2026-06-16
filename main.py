@@ -57,6 +57,22 @@ def get_balance() -> dict[str, float]:
     return {"balance": _balance}
 
 
+@app.get("/stats")
+def get_stats() -> dict[str, float | int]:
+    total_credits = sum(
+        tx["amount"] for tx in _transactions if tx["type"] == "credit"
+    )
+    total_debits = sum(
+        tx["amount"] for tx in _transactions if tx["type"] == "debit"
+    )
+    return {
+        "balance": _balance,
+        "transaction_count": len(_transactions),
+        "total_credits": total_credits,
+        "total_debits": total_debits,
+    }
+
+
 def reset_state() -> None:
     """Reset in-memory state (for tests)."""
     global _transactions, _balance, _next_id
