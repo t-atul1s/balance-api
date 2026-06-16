@@ -59,3 +59,28 @@ def test_transactions_newest_first():
     assert len(txs) == 2
     assert txs[0]["amount"] == 20
     assert txs[1]["amount"] == 10
+
+
+def test_stats_empty_account():
+    response = client.get("/stats")
+    assert response.status_code == 200
+    assert response.json() == {
+        "balance": 0.0,
+        "transaction_count": 0,
+        "total_credits": 0.0,
+        "total_debits": 0.0,
+    }
+
+
+def test_stats_after_transactions():
+    client.post("/transactions", json={"type": "credit", "amount": 100})
+    client.post("/transactions", json={"type": "debit", "amount": 40})
+
+    response = client.get("/stats")
+    assert response.status_code == 200
+    assert response.json() == {
+        "balance": 60.0,
+        "transaction_count": 2,
+        "total_credits": 100.0,
+        "total_debits": 40.0,
+    }
