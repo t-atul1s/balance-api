@@ -52,6 +52,14 @@ def list_transactions() -> list[Transaction]:
     return [Transaction(**tx) for tx in reversed(_transactions)]
 
 
+@app.get("/transactions/{tx_id}", response_model=Transaction)
+def get_transaction(tx_id: int) -> Transaction:
+    for tx in _transactions:
+        if tx["id"] == tx_id:
+            return Transaction(**tx)
+    raise HTTPException(status_code=404, detail=f"Transaction {tx_id} not found")
+
+
 @app.get("/balance")
 def get_balance() -> dict[str, float]:
     return {"balance": _balance}
