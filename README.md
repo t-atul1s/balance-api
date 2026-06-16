@@ -11,7 +11,10 @@ A minimal FastAPI service for recording credits/debits and querying balance.
 | `feature/account-stats` | A2 Lane B — parallel worktree |
 | `exercise/a2-worktrees` | A2 integration — merged parallel features (final A2 output) |
 
-See [docs/a1-parallel-plan.md](./docs/a1-parallel-plan.md) for the parallel work plan.
+See [docs/a1-parallel-plan.md](./docs/a1-parallel-plan.md) for the parallel work plan.  
+See [docs/a2-worktrees.md](./docs/a2-worktrees.md) for A2 execution (worktrees + merge).
+
+> **Note:** On branch `exercise/a2-worktrees` only — `main` remains B4-only.
 
 ## Install dependencies
 
@@ -72,7 +75,9 @@ curl http://127.0.0.1:8000/transactions
 |--------|------|-------------|
 | POST | `/transactions` | Create a credit or debit |
 | GET | `/transactions` | List all transactions (newest first) |
+| GET | `/transactions/{id}` | Get one transaction by id *(A2 Lane A)* |
 | GET | `/balance` | Current balance |
+| GET | `/stats` | Account stats: balance, counts, credit/debit totals *(A2 Lane B)* |
 
 **POST body:** `{ "type": "credit" \| "debit", "amount": <positive number>, "description": "<optional>" }`
 
